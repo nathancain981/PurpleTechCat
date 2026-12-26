@@ -552,13 +552,20 @@
 
   <script src="main.js"></script>
 
-  <footer class="site-footer">
-  <p>© 2026 PurpleTechCat – Free IT Support for L25</p>
-  <p>
-    <a href="gdpr.html">GDPR & Privacy</a>
-  </p>
-  <p class="footer-note">Remote‑only support. No in‑person visits.</p>
-</footer>
+  <div id="footer-container"></div>
+<script>
+fetch("footer.html")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Footer could not be loaded");
+    }
+    return response.text();
+  })
+  .then(html => {
+    document.getElementById("footer-container").innerHTML = html;
+  })
+  .catch(error => console.error(error));
+</script>
 
 </body>
 </html>    
