@@ -55,57 +55,150 @@
       <div class="contact-cat-wrapper">
     <img src="supportdeskcat.png" alt="Support Desk Cat" class="contact-cat">
   </div>
-      <h1>Contact</h1>
-      <p>This page is NOT for booking IT support. If you need tech help, please book an appointment on PurpleTechCat homepage. You can use this form for other things, such as online safety worries, LGBTQ+ questions, BSL practice, general advice, or anything you’re unsure who to talk to.</p>
+     <h1>💬 Get in Touch</h1>
 
-      <form class="contact-form" action="https://formspree.io/f/mdavzybv" method="POST">
+<p>
+  👋 Hey there! Got a question or something you'd like to talk about?
+  You're welcome to get in touch! 💜
+</p>
 
-  <input type="hidden" name="_redirect" value="https://nathanc31.github.io/PurpleTechCat/thankyou.html">
+<p>
+  🌍 This page is for general questions, informal conversations
+  and other enquiries from people around the world.
+</p>
 
-  <label>
-    Name
-    <input type="text" name="name" required>
+<p>
+  💻 <strong>Looking for IT support?</strong>
+  Please use the IT Support Request form on the
+  <a href="index.html">PurpleTechCat homepage</a> instead.
+</p>
+
+<p>
+  💜 No pressure or judgement. I'll do my best to respond
+  when I'm available.
+</p>
+
+<form class="contact-form"
+      action="https://formspree.io/f/mdavzybv"
+      method="POST">
+
+  <label for="contact-name">
+    👤 Your Name
   </label>
 
-  <label>
-    Email
-    <input type="email" name="email" required>
+  <input type="text"
+         id="contact-name"
+         name="name"
+         placeholder="What should I call you?"
+         autocomplete="name"
+         required>
+
+  <label for="contact-email">
+    📧 Email Address
   </label>
-        
-<label>
-  Topic
-  <select name="topic" required>
-    <option value="">Please choose…</option>
-    <option value="online-safety">Online Safety Concern</option>
-    <option value="lgbtq-support">LGBTQ+ Question or Support</option>
-    <option value="bsl-practice">One-to-One BSL Practice</option>
-    <option value="general-advice">General Advice</option>
-    <option value="general-advice">Subject Access Request</option>
-    <option value="general-advice">Freedom of Information</option>
-    <option value="other">Other</option>
+
+  <input type="email"
+         id="contact-email"
+         name="email"
+         placeholder="Your email address"
+         autocomplete="email"
+         required>
+
+  <label for="contact-topic">
+    💬 What would you like to talk about?
+  </label>
+
+  <select id="contact-topic"
+          name="topic"
+          required>
+
+    <option value="">Please choose a topic</option>
+
+    <option value="online-safety">
+      🔐 Online Safety Question
+    </option>
+
+    <option value="lgbtq">
+      🏳️‍🌈 LGBTQ+ Question
+    </option>
+
+    <option value="bsl">
+      🤟 British Sign Language (BSL) Practice
+    </option>
+
+    <option value="general">
+      💬 General Question or Informal Chat
+    </option>
+
+    <option value="privacy">
+      🔒 Privacy or Data Protection Question
+    </option>
+
+    <option value="sar">
+      📄 Subject Access Request
+    </option>
+
+    <option value="information">
+      ℹ️ Information About PurpleTechCat
+    </option>
+
+    <option value="other">
+      💜 Something Else
+    </option>
+
   </select>
-</label>
-        
-  <label>
-    Message
-    <textarea name="message" rows="5" required></textarea>
+
+  <label for="contact-message">
+    📝 Your Message
   </label>
 
-  <button type="submit" class="purple-btn">Send message</button>
+  <textarea id="contact-message"
+            name="message"
+            rows="5"
+            placeholder="Tell me what you'd like to ask or discuss..."
+            required></textarea>
+
+  <p class="notice">
+    🔒 Please avoid sharing passwords, financial details,
+    medical records or other sensitive personal information.
+  </p>
+
+  <p class="notice">
+    💜 Informal conversations are not professional counselling,
+    legal advice or emergency support.
+  </p>
+
+  <p class="notice">
+    🌍 You can contact me internationally.
+    Replies are subject to availability.
+  </p>
+
+  <button type="submit" class="purple-btn">
+    💌 Send Message
+  </button>
+
 </form>
 
-    </section>
+    </section>      
+      
   </main>
 
   <script src="main.js"></script>
 
-<footer class="site-footer">
-  <p>© 2026 PurpleTechCat – Free IT Support for L25</p>
-  <p>
-    <a href="gdpr.html">GDPR & Privacy</a>
-  </p>
-  <p class="footer-note">Remote‑only support. No in‑person visits.</p>
-</footer>
+<div id="footer-container"></div>
+<script>
+fetch("footer.html")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Footer could not be loaded");
+    }
+    return response.text();
+  })
+  .then(html => {
+    document.getElementById("footer-container").innerHTML = html;
+  })
+  .catch(error => console.error(error));
+</script>
   
 </body>
 </html>
