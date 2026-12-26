@@ -123,7 +123,9 @@
 
     <div id="statusBox">
 
-      <h2 class="portal-title">🐈‍⬛ PurpleTechCat 💜</h2>
+      <h2 class="portal-title">
+        🐈‍⬛ PurpleTechCat 💜
+      </h2>
 
       <p class="portal-subtitle">
         🌍 Free Worldwide Remote IT Support
@@ -143,9 +145,11 @@
               action="https://formsubmit.co/nathancain981@gmail.com"
               method="POST">
 
+          <!-- FORM SETTINGS -->
+
           <input type="hidden"
                  name="_subject"
-                 value="[PurpleTechCat] New Worldwide IT Support Request">
+                 value="[PurpleTechCat] New IT Support Request">
 
           <input type="hidden"
                  name="_next"
@@ -154,43 +158,38 @@
           <!-- INTRODUCTION -->
 
           <p class="form-intro">
-            👋 Hey there! Having trouble with technology at home?
-            No worries! PurpleTechCat offers free, friendly and
-            informal remote IT support to individuals and families
-            worldwide. 🌍💜
-          </p>
-
-          <p class="form-intro">
-            🏠 Tell me what's going wrong, and I'll do my best
-            to help you work through the problem.
-            No complicated tech talk or judgement!
+            👋 Need help with technology at home?
+            PurpleTechCat offers free, friendly and informal
+            remote IT support to individuals and families worldwide.
           </p>
 
           <p class="notice">
-            🕐 Support hours follow UK local time (GMT/BST).
-            Please check your local time before requesting support.
+            💜 Complete this short form and I'll review
+            your request.
           </p>
 
           <p class="notice">
-            📩 Response time: Usually within 48 hours.
+            📩 I usually reply within 48 hours.
             Appointments are subject to availability.
           </p>
 
-          <!-- PERSONAL DETAILS -->
+          <!-- NAME -->
 
           <label for="name" class="required-label">
-            👤 Your Name
+            👤 What should I call you?
           </label>
 
           <input type="text"
                  id="name"
                  name="name"
-                 placeholder="What should I call you?"
-                 autocomplete="name"
+                 placeholder="First name or nickname"
+                 autocomplete="given-name"
                  required>
 
+          <!-- EMAIL -->
+
           <label for="email" class="required-label">
-            📧 Email Address
+            📧 Your Email Address
           </label>
 
           <input type="email"
@@ -200,27 +199,10 @@
                  autocomplete="email"
                  required>
 
-          <!-- INTERNATIONAL LOCATION -->
-
-          <label for="country" class="required-label">
-            🌍 Which country are you contacting from?
-          </label>
-
-          <input type="text"
-                 id="country"
-                 name="country"
-                 placeholder="e.g. United Kingdom, Canada, Japan"
-                 autocomplete="country-name"
-                 required>
-
-          <label for="timezone">
-            🕐 Your City or Time Zone (Optional)
-          </label>
-
-          <input type="text"
-                 id="timezone"
-                 name="timezone"
-                 placeholder="e.g. Toronto, Tokyo or UTC+8">
+          <p class="notice">
+            🔒 I'll use your email to reply
+            and arrange your support.
+          </p>
 
           <!-- DEVICE -->
 
@@ -245,132 +227,70 @@
 
           </select>
 
-          <!-- SUPPORT CATEGORY -->
-
-          <label for="category" class="required-label">
-            🛠️ What do you need help with?
-          </label>
-
-          <select id="category"
-                  name="category"
-                  required>
-
-            <option value="">Choose a support topic</option>
-            <option>Slow Computer</option>
-            <option>Phone or Tablet Setup</option>
-            <option>Wi-Fi or Internet Problem</option>
-            <option>Basic Home Network Guidance</option>
-            <option>Printer Problem</option>
-            <option>Password or Account Recovery Guidance</option>
-            <option>Software Installation</option>
-            <option>Gaming Setup</option>
-            <option>Accessibility Settings</option>
-            <option>Online Safety Guidance</option>
-            <option>Other</option>
-
-          </select>
-
-          <!-- SUPPORT METHOD -->
-
-          <label for="method" class="required-label">
-            💬 How would you prefer to receive support?
-          </label>
-
-          <select id="method"
-                  name="support_method"
-                  required>
-
-            <option value="">Choose a support method</option>
-            <option>Email</option>
-            <option>Google Meet</option>
-
-          </select>
-
-          <p class="notice">
-            💜 Support is provided remotely.
-            The available communication method will
-            be confirmed before your appointment.
-          </p>
-
-          <!-- SCREENSHOTS -->
-
-          <label for="screenshot">
-            📸 Do you have a screenshot or photo of the problem?
-          </label>
-
-          <select id="screenshot"
-                  name="screenshot_available"
-                  required>
-
-            <option value="">Choose an option</option>
-            <option>No</option>
-            <option>Yes - I can email it</option>
-
-          </select>
-
-          <p class="notice">
-            🔒 Please hide passwords, personal information
-            and sensitive details before sharing screenshots.
-          </p>
-
-          <!-- APPOINTMENT TIMES -->
+          <!-- SUPPORT TIME -->
 
           <label for="time" class="required-label">
-            📅 Preferred Support Time (UK Time)
+            📅 Preferred Support Time
           </label>
 
           <select id="time"
                   name="preferred_time"
                   required>
 
-            <option value="">Choose your preferred session</option>
-
-            <option>
-              Monday Evening (8pm-10pm UK)
+            <option value="">
+              Choose a time (UK Time)
             </option>
 
-            <option>
-              Tuesday Evening (8pm-10pm UK)
+            <option value="Monday 8pm-10pm">
+              Monday Evening (8pm-10pm)
             </option>
 
-            <option>
-              Wednesday Evening (8pm-10pm UK)
+            <option value="Tuesday 8pm-10pm">
+              Tuesday Evening (8pm-10pm)
             </option>
 
-            <option>
-              Saturday Morning (8am-10am UK)
+            <option value="Wednesday 8pm-10pm">
+              Wednesday Evening (8pm-10pm)
             </option>
 
-            <option>
-              Saturday Evening (5pm-7pm UK)
+            <option value="Saturday 8am-10am">
+              Saturday Morning (8am-10am)
+            </option>
+
+            <option value="Saturday 5pm-7pm">
+              Saturday Evening (5pm-7pm)
             </option>
 
           </select>
 
           <p class="notice">
-            🌍 All appointment times follow UK local time
+            🌍 All times are UK local time
             (GMT in winter and BST in summer).
-            Thursday, Friday and Sunday are closed.
+            Please check your local time before booking.
+          </p>
+
+          <p class="notice">
+            🕐 Thursday, Friday and Sunday are closed.
           </p>
 
           <!-- ISSUE DESCRIPTION -->
 
           <label for="issue" class="required-label">
-            📝 Tell me what's happening
+            📝 What's going wrong?
           </label>
 
           <textarea id="issue"
                     name="issue"
-                    rows="6"
-                    placeholder="Tell me about your tech problem. What isn't working? Have you tried anything already? Don't worry about technical words!"
+                    rows="5"
+                    placeholder="Briefly describe your technology problem. Please don't include passwords or private information."
                     required></textarea>
 
           <p class="notice">
-            💜 Take your time! You don't need technical
-            knowledge to explain your problem.
+            💜 Don't worry about technical words.
+            Just explain the problem in your own way!
           </p>
 
-          <!-- AGREEMENT -->
+          <!-- SUPPORT AGREEMENT -->
 
           <label class="checkbox-label">
 
@@ -379,30 +299,28 @@
                    value="Accepted Terms"
                    required>
 
-            I understand that PurpleTechCat provides free,
-            informal remote IT guidance for home users.
-            It does not provide physical repairs, emergency
-            assistance, business IT support or advanced networking.
+            I understand that PurpleTechCat provides
+            free remote IT guidance only.
+            It cannot provide physical repairs,
+            emergency support, business IT services
+            or advanced networking.
 
           </label>
 
-          <label class="checkbox-label">
+          <!-- PRIVACY INFORMATION -->
 
-            <input type="checkbox"
-                   name="privacy_acknowledgement"
-                   value="Acknowledged"
-                   required>
-
-            I understand that my submitted contact details
-            and issue description will be used to respond
-            to my IT support request.
-
-          </label>
+          <p class="notice">
+            🔐 Your name, email and support details
+            will be used to respond to your request.
+            Read the
+            <a href="privacy.html">Privacy Notice</a>
+            for more information.
+          </p>
 
           <!-- SUBMIT -->
 
           <button type="submit">
-            🐈‍⬛ Send My IT Support Request 💜
+            🐈‍⬛ Send IT Support Request 💜
           </button>
 
         </form>
