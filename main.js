@@ -1,42 +1,85 @@
-/* ============================
+/* ==========================================
+   PURPLETECHCAT WEBSITE JAVASCRIPT
+   ========================================== */
+
+
+/* ==========================================
+   WEBSITE CONFIGURATION
+   ========================================== */
+
+// Set to false when PurpleTechCat reopens.
+const SUPPORT_TEMPORARILY_CLOSED = true;
+
+// All support hours follow UK local time.
+// Monday:    8pm-10pm
+// Tuesday:   8pm-10pm
+// Wednesday: 8pm-10pm
+// Thursday:  Closed
+// Friday:    Closed
+// Saturday:  8am-10am and 5pm-7pm
+// Sunday:    Closed
+
+const SUPPORT_SCHEDULE = {
+  0: [],
+  1: [[20, 22]],
+  2: [[20, 22]],
+  3: [[20, 22]],
+  4: [],
+  5: [],
+  6: [[8, 10], [17, 19]]
+};
+
+
+/* ==========================================
    THEME TOGGLE
-   ============================ */
+   ========================================== */
 
 const themeToggle = document.getElementById("theme-toggle");
 
 if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const isDark = document.body.classList.toggle("theme-dark");
-    document.body.classList.toggle("theme-light", !isDark);
 
-    // Save theme
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-
-    // Update emoji
-    themeToggle.textContent = isDark ? "🌙" : "☀️";
-  });
-
-  // Load saved theme
   const savedTheme = localStorage.getItem("theme");
 
-  if (savedTheme === "dark") {
-    document.body.classList.add("theme-dark");
-    themeToggle.textContent = "🌙";
-  } else {
-    document.body.classList.add("theme-light");
-    themeToggle.textContent = "☀️";
-  }
+  const isDark = savedTheme === "dark";
+
+  document.body.classList.toggle("theme-dark", isDark);
+  document.body.classList.toggle("theme-light", !isDark);
+
+  themeToggle.textContent = isDark ? "🌙" : "☀️";
+
+  themeToggle.addEventListener("click", () => {
+
+    const darkMode =
+      document.body.classList.toggle("theme-dark");
+
+    document.body.classList.toggle(
+      "theme-light",
+      !darkMode
+    );
+
+    localStorage.setItem(
+      "theme",
+      darkMode ? "dark" : "light"
+    );
+
+    themeToggle.textContent =
+      darkMode ? "🌙" : "☀️";
+
+  });
+
 }
 
-/* ============================
-   ACCESSIBILITY PANEL OPEN/CLOSE
-   ============================ */
+
+/* ==========================================
+   ACCESSIBILITY PANEL
+   ========================================== */
 
 const a11yOpenBtn = document.getElementById("a11y-open");
 const a11yPanel = document.getElementById("a11y-panel");
 const a11yCloseBtn = document.getElementById("a11y-close");
 
 if (a11yOpenBtn && a11yPanel && a11yCloseBtn) {
+
   a11yOpenBtn.addEventListener("click", () => {
     a11yPanel.style.display = "block";
   });
@@ -44,12 +87,13 @@ if (a11yOpenBtn && a11yPanel && a11yCloseBtn) {
   a11yCloseBtn.addEventListener("click", () => {
     a11yPanel.style.display = "none";
   });
+
 }
 
 
-/* ============================
+/* ==========================================
    ACCESSIBILITY FUNCTIONS
-   ============================ */
+   ========================================== */
 
 function toggleDyslexia() {
   document.body.classList.toggle("dyslexia-font");
@@ -67,113 +111,221 @@ function toggleMotion() {
 }
 
 function increaseText() {
-  let current = parseFloat(localStorage.getItem("text-size") || "1");
+
+  let current =
+    parseFloat(localStorage.getItem("text-size") || "1");
+
   current = Math.min(current + 0.1, 1.6);
+
   document.body.style.fontSize = current + "rem";
+
   localStorage.setItem("text-size", current);
+
 }
 
 function decreaseText() {
-  let current = parseFloat(localStorage.getItem("text-size") || "1");
+
+  let current =
+    parseFloat(localStorage.getItem("text-size") || "1");
+
   current = Math.max(current - 0.1, 0.7);
+
   document.body.style.fontSize = current + "rem";
+
   localStorage.setItem("text-size", current);
+
 }
 
 
-/* ============================
-   SAVE + LOAD ACCESSIBILITY SETTINGS
-   ============================ */
+/* ==========================================
+   SAVE ACCESSIBILITY SETTINGS
+   ========================================== */
 
 function saveA11ySetting(setting) {
-  const enabled = document.body.classList.contains(setting);
-  localStorage.setItem(setting, enabled ? "on" : "off");
+
+  const enabled =
+    document.body.classList.contains(setting);
+
+  localStorage.setItem(
+    setting,
+    enabled ? "on" : "off"
+  );
+
 }
 
+
+/* ==========================================
+   LOAD ACCESSIBILITY SETTINGS
+   ========================================== */
+
 function loadA11ySettings() {
-  const settings = ["dyslexia-font", "high-contrast", "reduce-motion"];
+
+  const settings = [
+    "dyslexia-font",
+    "high-contrast",
+    "reduce-motion"
+  ];
 
   settings.forEach(setting => {
+
     if (localStorage.getItem(setting) === "on") {
       document.body.classList.add(setting);
     }
+
   });
 
-  const savedSize = localStorage.getItem("text-size");
+  const savedSize =
+    localStorage.getItem("text-size");
+
   if (savedSize) {
-    document.body.style.fontSize = savedSize + "rem";
+    document.body.style.fontSize =
+      savedSize + "rem";
   }
+
 }
 
-window.addEventListener("load", loadA11ySettings);
+window.addEventListener(
+  "load",
+  loadA11ySettings
+);
 
 
-/* ============================
-   STATUS CHECKER
-   ============================ */
+/* ==========================================
+   UK TIME HELPER
+   ========================================== */
+
+function getUKTime() {
+
+  const formatter = new Intl.DateTimeFormat(
+    "en-GB",
+    {
+      timeZone: "Europe/London",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }
+  );
+
+  const parts = formatter.formatToParts(new Date());
+
+  const values = {};
+
+  parts.forEach(part => {
+    values[part.type] = part.value;
+  });
+
+  const days = {
+    Sun: 0,
+    Mon: 1,
+    Tue: 2,
+    Wed: 3,
+    Thu: 4,
+    Fri: 5,
+    Sat: 6
+  };
+
+  return {
+    day: days[values.weekday],
+    time:
+      Number(values.hour) +
+      Number(values.minute) / 60
+  };
+
+}
+
+
+/* ==========================================
+   LIVE SUPPORT STATUS
+   ========================================== */
 
 function checkStatus() {
 
-  const statusText = document.getElementById("statusText");
-  const statusBox = document.getElementById("statusBox");
+  const statusText =
+    document.getElementById("statusText");
 
-  // Stop on pages that don't have the status widget
+  const statusBox =
+    document.getElementById("statusBox");
+
   if (!statusText || !statusBox) {
     return;
   }
 
-  const now = new Date();
-  const day = now.getDay();
-  const hour = now.getHours();
-  const minute = now.getMinutes();
+  // Temporary closure takes priority.
+  if (SUPPORT_TEMPORARILY_CLOSED) {
 
-  const time = hour + minute / 60;
+    statusText.textContent =
+      "🟠 IT support temporarily unavailable";
 
-  const schedule = {
-    1: [20, 22],
-    2: [20, 22],
-    3: null,
-    4: [20.5, 22],
-    5: [13.5, 15.5],
-    6: [9, 10.5],
-    0: [9, 10.5]
-  };
+    statusBox.classList.remove("online");
+    statusBox.classList.add("offline");
 
-  const today = schedule[day];
-
-  let online = false;
-
-  if (today && time >= today[0] && time < today[1]) {
-    online = true;
+    return;
   }
 
+  const ukNow = getUKTime();
+
+  const sessions =
+    SUPPORT_SCHEDULE[ukNow.day] || [];
+
+  const online = sessions.some(session => {
+
+    const start = session[0];
+    const end = session[1];
+
+    return (
+      ukNow.time >= start &&
+      ukNow.time < end
+    );
+
+  });
+
   if (online) {
-    statusText.textContent = "🟢 Nathan is online";
+
+    statusText.textContent =
+      "🟢 Nathan is available";
+
     statusBox.classList.add("online");
     statusBox.classList.remove("offline");
+
   } else {
-    statusText.textContent = "🔴 Currently unavailable";
+
+    statusText.textContent =
+      "🔴 Currently unavailable";
+
     statusBox.classList.add("offline");
     statusBox.classList.remove("online");
+
   }
 
 }
 
-// Only run if the status widget exists
+
+/* ==========================================
+   AUTOMATIC STATUS UPDATES
+   ========================================== */
+
 if (
   document.getElementById("statusText") &&
   document.getElementById("statusBox")
 ) {
+
   checkStatus();
+
   setInterval(checkStatus, 60000);
+
 }
 
-/* ============================
-   MOBILE MENU
-   ============================ */
 
-const menuToggle = document.getElementById("menu-toggle");
-const siteNav = document.getElementById("nav");
+/* ==========================================
+   MOBILE NAVIGATION
+   ========================================== */
+
+const menuToggle =
+  document.getElementById("menu-toggle");
+
+const siteNav =
+  document.getElementById("nav");
 
 if (menuToggle && siteNav) {
 
@@ -181,9 +333,11 @@ if (menuToggle && siteNav) {
 
     siteNav.classList.toggle("active");
 
-    const isOpen = siteNav.classList.contains("active");
+    const isOpen =
+      siteNav.classList.contains("active");
 
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.textContent =
+      isOpen ? "✕" : "☰";
 
     menuToggle.setAttribute(
       "aria-label",
@@ -192,12 +346,11 @@ if (menuToggle && siteNav) {
 
     menuToggle.setAttribute(
       "aria-expanded",
-      isOpen
+      String(isOpen)
     );
 
   });
 
-  // Close menu when a navigation link is clicked
   siteNav.querySelectorAll("a").forEach(link => {
 
     link.addEventListener("click", () => {
