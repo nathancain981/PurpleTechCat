@@ -826,3 +826,9 @@ nav {
     color: #c084fc;
     font-weight: 600;
 }
+
+/* Temporarily hide forms */
+#supportForm,
+.contact-form {
+    display: none !important;
+}
